@@ -1,17 +1,5 @@
 export default function ContactOptionWhatsapp(props){
 
-    let is_pinned_JSX = null
-
-    if(props.is_pinned){
-        is_pinned_JSX = <span>fijado</span>
-    }
-
-    let unread_messages_JSX = null
-
-    if (props.unread_messages) {
-        unread_messages_JSX = <span>{props.unread_messages}</span>
-    }
-
     return (
         <div>
             <img src={props.url_profile} alt={props.name} />
@@ -21,8 +9,8 @@ export default function ContactOptionWhatsapp(props){
             </div>
             <div>
                 <span>{props.last_message_time}</span>
-                {is_pinned_JSX}
-                {unread_messages_JSX}
+                {props.is_pinned && <span>fijado</span>}
+                {props.unread_messages > 0 && <span>{props.unread_messages}</span>}
             </div>
         </div>
     )
